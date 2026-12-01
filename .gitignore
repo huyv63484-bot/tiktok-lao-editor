@@ -1,0 +1,13 @@
+# Key, đăng nhập và file riêng của từng máy - KHÔNG đưa lên GitHub
+config.json
+*.env
+tiktok_profile/
+tiktok_profile_2/
+.venv/
+temp/
+output/
+backups/
+__pycache__/
+*.pyc
+.DS_Store
+*.tmp_update

@@ -1,0 +1,39 @@
+﻿HƯỚNG DẪN SỬ DỤNG TOOL TIKTOK LAO AUTO EDITOR (CHO MAC)
+==========================================================
+
+BƯỚC 1: Giải nén file ZIP
+- Nhấp đúp vào file TIKTOK_LAO_EDITOR_MAC....zip -> máy tự giải nén ra thư mục TIKTOK_LAO_EDITOR.
+- Kéo thư mục TIKTOK_LAO_EDITOR vào chỗ cố định (ví dụ thư mục Documents hoặc Desktop).
+
+BƯỚC 2: Cài Python (chỉ làm 1 lần nếu máy chưa có)
+- Vào https://www.python.org/downloads/macos/ tải bản "macOS 64-bit universal2 installer" (Python 3.10 trở lên), cài như app bình thường.
+- Máy cần có Google Chrome (để tự đăng TikTok).
+
+BƯỚC 3: Mở Tool
+- Nhấp đúp vào file: CHAY_TOOL.command
+- Lần đầu Mac sẽ chặn vì file tải từ mạng. Cách mở:
+  + Chuột phải (hoặc giữ Control + bấm) vào CHAY_TOOL.command -> chọn "Mở" (Open) -> bấm "Mở" lần nữa.
+  + Nếu vẫn không có nút "Mở": vào Cài đặt hệ thống (System Settings) -> Quyền riêng tư & Bảo mật (Privacy & Security)
+    -> kéo xuống dưới, bấm "Vẫn mở" (Open Anyway) cho CHAY_TOOL.command -> nhập mật khẩu máy.
+  + Nếu báo "không có quyền" (permission): mở app Terminal, gõ  chmod +x  (có dấu cách ở cuối),
+    kéo file CHAY_TOOL.command thả vào cửa sổ Terminal, bấm Enter, rồi nhấp đúp lại file.
+- Lần đầu tiên chạy: tool tự cài thư viện + FFmpeg (mất khoảng 1-3 phút, cần có mạng).
+- Từ lần thứ 2 trở đi: mở là chạy ngay, tự mở trình duyệt tại http://127.0.0.1:5055.
+- Lưu ý: Giữ cửa sổ Terminal mở trong lúc dùng tool. Tắt Terminal = tắt tool.
+
+BƯỚC 4: Cấu hình lần đầu (chỉ cần làm 1 lần)
+1. Nhập Gemini API Key CỦA MÌNH (lấy tại https://aistudio.google.com/apikey) -> tool tự lưu cho lần sau.
+2. Đăng nhập kênh TikTok (nếu muốn dùng tự động đăng lên kênh):
+   - Bấm nút "1. Mở Chrome đăng nhập".
+   - Chọn "Sử dụng mã QR" rồi dùng app TikTok trên điện thoại quét để đăng nhập vào TikTok Studio.
+   - Khi đã vào tới TikTok Studio, quay lại giao diện tool bấm nút xanh "2. Lưu & Kiểm tra phiên".
+   - Thấy báo xanh "Đã xác thực & lưu phiên đăng nhập TikTok thành công!" là xong!
+
+BƯỚC 5: Sử dụng hàng ngày
+- Dán link video TikTok cần edit -> bấm "Tự động Edit & Lưu Video".
+- Video (.mp4) và file nội dung (.txt) tự lưu vào thư mục Downloads/TikTok_Lao_Edited.
+
+BƯỚC 6: Cập nhật phần mềm
+- Mỗi lần mở, tool tự kiểm tra bản mới. Có bản mới thì nút góc trên bên phải chuyển màu xanh "🆕 Cập nhật lên v...".
+- Bấm nút đó -> bấm OK. Tool tự tải bản mới, tự khởi động lại.
+- API Key, tài khoản TikTok đã đăng nhập và video đã làm đều GIỮ NGUYÊN.

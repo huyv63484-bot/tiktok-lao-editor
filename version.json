@@ -1,0 +1,7 @@
+{
+  "version": "1.6.0",
+  "released_at": "2026-12-01",
+  "notes": "Thêm nút Cập nhật phần mềm tự kiểm tra khi mở tool, có file chạy cho Mac, sửa lỗi dò Python trên Windows.",
+  "github_repo": "huyv63484-bot/tiktok-lao-editor",
+  "branch": "main"
+}

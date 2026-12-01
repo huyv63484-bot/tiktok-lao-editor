@@ -1,0 +1,41 @@
+﻿HƯỚNG DẪN SỬ DỤNG TOOL TIKTOK LAO AUTO EDITOR (CHO WINDOWS)
+==============================================================
+
+BƯỚC 1: Giải nén file ZIP
+- Nhấn chuột phải vào file TIKTOK_LAO_EDITOR_WINDOWS....zip -> chọn "Extract All..." (Giải nén toàn bộ).
+- Mở thư mục TIKTOK_LAO_EDITOR vừa giải nén (KHÔNG chạy trực tiếp bên trong file zip).
+- Nên để thư mục ở chỗ cố định (ví dụ Documents hoặc Desktop), đừng để trong thư mục tạm.
+
+BƯỚC 2: Cài Python (chỉ làm 1 lần nếu máy chưa có)
+- Nếu máy chưa có Python 3 (bản 3.10 trở lên), khi chạy file .bat tool sẽ tự mở trang tải Python.
+- Khi cài Python, NHỚ TÍCH CHỌN ô "Add python.exe to PATH" ở góc dưới rồi bấm Install Now.
+- Máy cần có sẵn Google Chrome hoặc Microsoft Edge (Windows 10/11 đã có sẵn Edge).
+
+BƯỚC 3: Mở Tool
+- Nhấp đúp vào file: CHAY_TOOL_WINDOWS.bat
+- Nếu Windows hiện bảng xanh "Windows protected your PC": bấm "More info" (Thông tin thêm) -> "Run anyway" (Vẫn chạy).
+- Lần đầu tiên chạy: tool tự cài đặt thư viện + FFmpeg (mất khoảng 1-3 phút, cần có mạng).
+- Từ lần thứ 2 trở đi: mở là chạy ngay, tự mở trình duyệt tại http://127.0.0.1:5055.
+- Lưu ý: Giữ cửa sổ đen (CMD) mở trong lúc dùng tool. Tắt cửa sổ đen = tắt tool.
+
+BƯỚC 4: Cấu hình lần đầu (chỉ cần làm 1 lần)
+1. Nhập Gemini API Key CỦA MÌNH (lấy tại https://aistudio.google.com/apikey) -> tool tự lưu cho lần sau.
+2. Đăng nhập kênh TikTok (nếu muốn dùng tự động đăng lên kênh):
+   - Bấm nút "1. Mở Chrome đăng nhập".
+   - Chọn "Sử dụng mã QR" rồi dùng app TikTok trên điện thoại quét để đăng nhập vào TikTok Studio.
+   - Khi đã vào tới TikTok Studio, quay lại giao diện tool bấm nút xanh "2. Lưu & Kiểm tra phiên".
+   - Thấy báo xanh "Đã xác thực & lưu phiên đăng nhập TikTok thành công!" là xong!
+
+BƯỚC 5: Sử dụng hàng ngày
+- Dán link video TikTok cần edit -> bấm "Tự động Edit & Lưu Video":
+  + Tự tải video gốc, chỉnh sáng, tăng tốc nhẹ (1.06x), zoom mượt CapCut, lọc giọng chuẩn -14 LUFS.
+  + Tự chọn 3-5 câu nói hay nhất chèn chữ tiếng Lào động phát sáng (nằm gọn dưới sản phẩm).
+  + Tự viết sẵn: 1 Content ngắn (2-3 câu kèm icon) + 1 Bài quảng cáo (5 gạch đầu dòng kèm icon).
+  + Tự lưu video (.mp4) và file nội dung (.txt) vào thư mục Downloads\TikTok_Lao_Edited.
+  + Nếu tích "Edit xong tự động tải lên & đăng thẳng lên kênh TikTok luôn" (hoặc bấm nút Tự động Đăng TikTok dưới video), tool sẽ tự tải file lên TikTok Studio, tự điền nội dung và tự bấm Đăng!
+
+BƯỚC 6: Cập nhật phần mềm
+- Mỗi lần mở, tool tự kiểm tra bản mới. Có bản mới thì nút góc trên bên phải chuyển màu xanh "🆕 Cập nhật lên v...".
+- Bấm nút đó -> bấm OK. Tool tự tải bản mới, tự khởi động lại.
+- API Key, tài khoản TikTok đã đăng nhập và video đã làm đều GIỮ NGUYÊN.
+- Muốn kiểm tra tay thì bấm nút "🔄 Cập nhật Tool" bất cứ lúc nào.

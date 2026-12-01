@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Lao Auto Editor</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 16px;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 24px;
+      font-size: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .field { margin-top: 14px; }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+    .checkbox-row input { width: 17px; height: 17px; }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    button {
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      flex: 1;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+    }
+    .btn-secondary:hover { background: #475569; }
+    .btn-tiktok {
+      background: linear-gradient(135deg, #fe2c55, #e11d48);
+      color: #fff;
+      flex: 1;
+    }
+    .btn-tiktok:hover { filter: brightness(1.08); }
+    .btn-tiktok-alt {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      flex: 1;
+    }
+    .btn-tiktok-alt:hover { filter: brightness(1.08); }
+    .status-box {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .status-box.show { display: block; }
+    .status-ok { border-color: var(--success); color: #a7f3d0; }
+    .status-err { border-color: var(--danger); color: #fecaca; }
+    .preview-wrap {
+      display: none;
+      margin-top: 18px;
+    }
+    .preview-wrap.show { display: block; }
+    video {
+      width: 100%;
+      max-height: 460px;
+      border-radius: 12px;
+      background: #000;
+    }
+    .sub-list {
+      margin-top: 12px;
+      max-height: 180px;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+      <div>
+        <h1>🎬 TikTok Lao Auto Editor <span style="font-size:12px; font-weight:600; background:#1d4ed8; color:#dbeafe; padding:3px 9px; border-radius:999px; vertical-align:middle; margin-left:6px;">v{{ version_info.version }}</span></h1>
+        <p class="subtitle">Dán link TikTok → Tự động chèn câu nhấn tiếng Lào, viết content nhiều icon + bài QC, hỗ trợ đăng song song 2 kênh TikTok.</p>
+      </div>
+      <div style="padding-top:4px;">
+        <button id="updateBtn" class="btn-secondary" style="padding:9px 14px; font-size:13px; border:1px solid #475569;" onclick="checkAndUpdate()">🔄 Cập nhật Tool</button>
+      </div>
+    </div>
+    <div id="updateStatusBox" class="status-box" style="margin-top:0; margin-bottom:16px;"></div>
+
+    <div class="card">
+      <label for="tiktokUrl">Link video TikTok</label>
+      <input id="tiktokUrl" type="text" placeholder="https://www.tiktok.com/@username/video/..." />
+
+      <div class="field">
+        <label for="apiKey">Gemini API Key</label>
+        <input id="apiKey" type="password" value="{{ config.gemini_api_key }}" placeholder="AIza..." />
+        <div class="hint">Key được tự động lưu trên máy cho các lần dùng sau.</div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="speed">Tốc độ nói (nhẹ nhàng: 1.06x)</label>
+          <input id="speed" type="number" step="0.02" min="0.8" max="2.0" value="1.06" />
+        </div>
+        <div>
+          <label for="brightness">Độ sáng (+0.05)</label>
+          <input id="brightness" type="number" step="0.01" min="-0.3" max="0.4" value="0.05" />
+        </div>
+      </div>
+
+      <div class="row-3">
+        <div>
+          <label for="textPos">Vị trí chữ (tránh che sản phẩm)</label>
+          <select id="textPos">
+            <option value="bottom_low" selected>⬇️ Dưới thấp (dưới sản phẩm)</option>
+            <option value="bottom">📍 Dưới vừa (Safe-Zone TikTok)</option>
+            <option value="top">⬆️ Phía trên đầu</option>
+            <option value="center">🎯 Giữa màn hình</option>
+          </select>
+        </div>
+        <div>
+          <label for="textStyle">Style chữ CapCut (phát sáng 2 lớp)</label>
+          <select id="textStyle">
+            <option value="gold" selected>✨ Vàng phát sáng CapCut (Noto Black)</option>
+            <option value="hot_sale">🔥 Đỏ-Vàng chốt sale rực rỡ</option>
+            <option value="neon">💚 Neon xanh chuối trẻ trung</option>
+          </select>
+        </div>
+        <div>
+          <label for="textAnim">Hiệu ứng động chữ</label>
+          <select id="textAnim">
+            <option value="pop" selected>💥 Nảy lò xo + Nhảy màu từng cụm</option>
+            <option value="slide">⬆️ Trượt bay lên + Nhảy màu từng cụm</option>
+            <option value="fade">🌫️ Hiện mượt + Nhảy màu từng cụm</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="checkbox-row">
+        <input id="punchZoom" type="checkbox" checked />
+        <label for="punchZoom" style="margin:0; font-weight:500;">Zoom mượt Keyframe CapCut (+8.5% êm dần khi vào câu hay)</label>
+      </div>
+
+      <div class="checkbox-row">
+        <input id="addSfx" type="checkbox" checked />
+        <label for="addSfx" style="margin:0; font-weight:500;">Âm thanh hiệu ứng "Pop!" nhẹ kiểu CapCut khi chữ bật ra</label>
+      </div>
+
+      <div class="checkbox-row">
+        <input id="transitions" type="checkbox" checked />
+        <label for="transitions" style="margin:0; font-weight:500;">Fade cuối video mượt (bìa đầu video sáng rõ 100%, không bị đen bìa)</label>
+      </div>
+
+      <div class="checkbox-row">
+        <input id="enhanceAudio" type="checkbox" checked />
+        <label for="enhanceAudio" style="margin:0; font-weight:500;">Lọc giọng nói trong + chuẩn hóa âm lượng TikTok (-14 LUFS)</label>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="captionLang">Ngôn ngữ content ngắn (2-3 câu kèm icon)</label>
+          <select id="captionLang">
+            <option value="lao" selected>🇱🇦 Tiếng Lào (kèm icon & hashtag)</option>
+            <option value="vi">🇻🇳 Tiếng Việt (kèm icon & hashtag)</option>
+            <option value="both">🇱🇦+🇻🇳 Song ngữ Lào & Việt</option>
+          </select>
+        </div>
+        <div>
+          <label for="outputDir">Thư mục tự động lưu video trên máy</label>
+          <input id="outputDir" type="text" value="{{ config.output_dir }}" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="customText">Chữ tiếng Lào trên video tự nhập (để trống = AI tự chọn 3-5 câu nói hay nhất)</label>
+        <textarea id="customText" rows="2" placeholder="Để trống để AI tự bắt đúng các câu nói hay, chốt sale và hiện chữ tiếng Lào..."></textarea>
+      </div>
+
+      <div style="margin-top:16px; padding:14px; border-radius:10px; background:#0f172a; border:1px solid var(--border);">
+        <strong style="font-size:14px; display:block; margin-bottom:10px;">🎵 Tài khoản TikTok đăng tự động (hỗ trợ song song 2 kênh)</strong>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding-bottom:10px; border-bottom:1px solid #1e293b;">
+          <div>
+            <strong style="font-size:13px;">Kênh 1 (Tài khoản chính)</strong>
+            <div id="tkBadge1" class="hint" style="margin-top:2px; color:{{ '#86efac' if has_tk_1 else '#fcd34d' }};">
+              {{ '✅ Kênh 1 đã xác thực sẵn sàng!' if has_tk_1 else '⚠️ Chưa kết nối Kênh 1' }}
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="tkLoginBtn1" class="btn-secondary" style="padding:7px 11px; font-size:12px;" onclick="loginTikTok(1)">🔑 1. Mở Chrome (Kênh 1)</button>
+            <button id="tkConfirmBtn1" class="btn-secondary" style="padding:7px 11px; font-size:12px; background:#059669; color:#fff;" onclick="confirmTikTokLogin(1)">✅ 2. Lưu &amp; Kiểm tra</button>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding-top:10px;">
+          <div>
+            <strong style="font-size:13px;">Kênh 2 (Tài khoản phụ / song song)</strong>
+            <div id="tkBadge2" class="hint" style="margin-top:2px; color:{{ '#86efac' if has_tk_2 else '#fcd34d' }};">
+              {{ '✅ Kênh 2 đã xác thực sẵn sàng!' if has_tk_2 else '⚠️ Chưa kết nối Kênh 2 (chỉ cần nếu đăng 2 kênh)' }}
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="tkLoginBtn2" class="btn-secondary" style="padding:7px 11px; font-size:12px;" onclick="loginTikTok(2)">🔑 1. Mở Chrome (Kênh 2)</button>
+            <button id="tkConfirmBtn2" class="btn-secondary" style="padding:7px 11px; font-size:12px; background:#059669; color:#fff;" onclick="confirmTikTokLogin(2)">✅ 2. Lưu &amp; Kiểm tra</button>
+          </div>
+        </div>
+
+        <div class="checkbox-row" style="margin-top:12px;">
+          <input id="dualMode" type="checkbox" />
+          <label for="dualMode" style="margin:0; font-weight:600; color:#fde047;">🔥 Chế độ 2 Kênh song song (Edit 2 video KHÁC NHAU + 2 bộ content riêng cho Kênh 1 &amp; Kênh 2)</label>
+        </div>
+
+        <div class="checkbox-row" style="margin-top:8px;">
+          <input id="autoUploadAfter" type="checkbox" />
+          <label for="autoUploadAfter" style="margin:0; font-weight:500;">Edit xong tự động tải lên &amp; đăng thẳng lên kênh TikTok luôn (nếu bật 2 Kênh → đăng song song cả 2!)</label>
+        </div>
+        <div id="tkLoginStatus" class="status-box" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="btn-row">
+        <button id="runBtn" class="btn-primary" onclick="startProcess()">🚀 Tự động Edit &amp; Lưu Video</button>
+        <button class="btn-secondary" onclick="openFolder()">📂 Mở thư mục lưu</button>
+      </div>
+
+      <div id="statusBox" class="status-box"></div>
+    </div>
+
+    <div id="previewWrap" class="card preview-wrap">
+      <div id="dualUploadBar" style="display:none; margin-bottom:16px; padding:12px; border-radius:10px; background:#0f172a; border:1px solid #eab308;">
+        <div style="font-size:13px; font-weight:600; color:#fde047; margin-bottom:8px;">🔥 Đã xuất 2 video &amp; 2 bộ content KHÁC NHAU cho 2 Kênh!</div>
+        <div class="btn-row" style="margin-top:6px;">
+          <button id="btnUpDualShort" class="btn-tiktok" onclick="autoUploadDual('short')">🚀 Đăng SONG SONG cả 2 Kênh (Content ngắn)</button>
+          <button id="btnUpDualAd" class="btn-tiktok-alt" onclick="autoUploadDual('ad')">📣 Đăng SONG SONG cả 2 Kênh (Bài QC 5 dòng)</button>
+        </div>
+      </div>
+
+      <label id="video1Label">Video sau khi chỉnh sửa (Kênh 1)</label>
+      <video id="videoPlayer" controls></video>
+      <div id="savedPath" class="hint" style="margin-top:10px; color:#a7f3d0;"></div>
+
+      <div class="checkbox-row" style="margin-top:12px;">
+        <input id="autoClickPost" type="checkbox" checked />
+        <label for="autoClickPost" style="margin:0; font-weight:500;">Tự động bấm nút "Đăng" luôn (bỏ tích nếu muốn tool tự tải video + điền chữ xong chờ anh gắn giỏ hàng)</label>
+      </div>
+      <div class="btn-row" style="margin-top:10px;">
+        <button id="btnUpShort" class="btn-tiktok" onclick="autoUploadTikTok(1, 'postCaption')">🚀 Đăng Kênh 1 (Content ngắn)</button>
+        <button id="btnUpAd" class="btn-tiktok-alt" onclick="autoUploadTikTok(1, 'adPost')">📣 Đăng Kênh 1 (Bài QC 5 dòng)</button>
+      </div>
+      <div id="uploadStatusBox" class="status-box" style="margin-top:10px;"></div>
+
+      <div id="captionBox" style="margin-top:16px; display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <label style="margin:0;">✍️ Content ngắn Kênh 1 (nhiều icon + hashtag)</label>
+          <button id="copyCapBtn" class="btn-secondary" style="padding:6px 12px; font-size:12px;" onclick="copyText('postCaption', 'copyCapBtn', '📋 Copy Content')">📋 Copy Content</button>
+        </div>
+        <textarea id="postCaption" rows="3" style="line-height:1.6;"></textarea>
+      </div>
+
+      <div id="adPostBox" style="margin-top:16px; display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <label style="margin:0;">📣 Bài quảng cáo Kênh 1 (5 gạch đầu dòng kèm icon)</label>
+          <button id="copyAdBtn" class="btn-secondary" style="padding:6px 12px; font-size:12px;" onclick="copyText('adPost', 'copyAdBtn', '📋 Copy Bài QC')">📋 Copy Bài QC</button>
+        </div>
+        <textarea id="adPost" rows="7" style="line-height:1.65;"></textarea>
+      </div>
+
+      <label style="margin-top:14px;">✨ Các câu nhấn tiếng Lào trên Video 1</label>
+      <div id="subList" class="sub-list"></div>
+
+      <div id="variant2Wrap" style="display:none; margin-top:24px; padding-top:20px; border-top:2px dashed var(--border);">
+        <label style="color:#fde047;">Video bản 2 — Khác màu, tốc độ, style chữ &amp; content (Kênh 2)</label>
+        <video id="videoPlayer2" controls></video>
+        <div id="savedPath2" class="hint" style="margin-top:10px; color:#a7f3d0;"></div>
+
+        <div class="btn-row" style="margin-top:10px;">
+          <button id="btnUpShort2" class="btn-tiktok" onclick="autoUploadTikTok(2, 'postCaption2')">🚀 Đăng Kênh 2 (Content ngắn)</button>
+          <button id="btnUpAd2" class="btn-tiktok-alt" onclick="autoUploadTikTok(2, 'adPost2')">📣 Đăng Kênh 2 (Bài QC 5 dòng)</button>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <label style="margin:0;">✍️ Content ngắn Kênh 2 (khác Kênh 1, nhiều icon)</label>
+            <button id="copyCapBtn2" class="btn-secondary" style="padding:6px 12px; font-size:12px;" onclick="copyText('postCaption2', 'copyCapBtn2', '📋 Copy Content 2')">📋 Copy Content 2</button>
+          </div>
+          <textarea id="postCaption2" rows="3" style="line-height:1.6;"></textarea>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <label style="margin:0;">📣 Bài quảng cáo Kênh 2 (5 gạch đầu dòng kèm icon)</label>
+            <button id="copyAdBtn2" class="btn-secondary" style="padding:6px 12px; font-size:12px;" onclick="copyText('adPost2', 'copyAdBtn2', '📋 Copy Bài QC 2')">📋 Copy Bài QC 2</button>
+          </div>
+          <textarea id="adPost2" rows="7" style="line-height:1.65;"></textarea>
+        </div>
+
+        <label style="margin-top:14px;">✨ Các câu nhấn tiếng Lào trên Video 2</label>
+        <div id="subList2" class="sub-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let pollTimer = null;
+    let lastOutputPath = '';
+    let lastOutputPath2 = '';
+
+    async function startProcess() {
+      const tiktokUrl = document.getElementById('tiktokUrl').value.trim();
+      const apiKey = document.getElementById('apiKey').value.trim();
+      const speed = parseFloat(document.getElementById('speed').value) || 1.06;
+      const brightness = parseFloat(document.getElementById('brightness').value) || 0.05;
+      const textPosition = document.getElementById('textPos').value;
+      const textStyle = document.getElementById('textStyle').value;
+      const textAnim = document.getElementById('textAnim').value;
+      const captionLang = document.getElementById('captionLang').value;
+      const addTransitions = document.getElementById('transitions').checked;
+      const addPunchZoom = document.getElementById('punchZoom').checked;
+      const enhanceAudio = document.getElementById('enhanceAudio').checked;
+      const addSfx = document.getElementById('addSfx').checked;
+      const dualMode = document.getElementById('dualMode').checked;
+      const autoUploadAfter = document.getElementById('autoUploadAfter').checked;
+      const customLaoText = document.getElementById('customText').value.trim();
+      const outputDir = document.getElementById('outputDir').value.trim();
+
+      const statusBox = document.getElementById('statusBox');
+      const runBtn = document.getElementById('runBtn');
+      const previewWrap = document.getElementById('previewWrap');
+
+      if (!tiktokUrl) {
+        statusBox.className = 'status-box show status-err';
+        statusBox.textContent = 'Vui lòng dán link video TikTok trước.';
+        return;
+      }
+
+      runBtn.disabled = true;
+      previewWrap.classList.remove('show');
+      statusBox.className = 'status-box show';
+      statusBox.textContent = '⏳ Đang bắt đầu xử lý...';
+
+      try {
+        const res = await fetch('/api/process', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            tiktok_url: tiktokUrl,
+            gemini_api_key: apiKey,
+            output_dir: outputDir,
+            speed,
+            brightness,
+            add_transitions: addTransitions,
+            add_punch_zoom: addPunchZoom,
+            enhance_audio: enhanceAudio,
+            add_sfx: addSfx,
+            text_position: textPosition,
+            text_style: textStyle,
+            text_anim: textAnim,
+            caption_lang: captionLang,
+            dual_mode: dualMode,
+            auto_upload_after: autoUploadAfter,
+            custom_lao_text: customLaoText
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Lỗi không xác định');
+        pollStatus(data.job_id);
+      } catch (err) {
+        statusBox.className = 'status-box show status-err';
+        statusBox.textContent = '❌ ' + err.message;
+        runBtn.disabled = false;
+      }
+    }
+
+    function pollStatus(jobId) {
+      const statusBox = document.getElementById('statusBox');
+      const runBtn = document.getElementById('runBtn');
+      const previewWrap = document.getElementById('previewWrap');
+
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(async () => {
+        try {
+          const res = await fetch('/api/status/' + jobId);
+          const job = await res.json();
+          if (!res.ok) {
+            clearInterval(pollTimer);
+            runBtn.disabled = false;
+            statusBox.className = 'status-box show status-err';
+            statusBox.textContent = '❌ ' + (job.error || 'Server vừa khởi động lại, vui lòng bấm chạy lại.');
+            return;
+          }
+
+          if (job.status === 'running') {
+            statusBox.className = 'status-box show';
+            statusBox.textContent = '⏳ ' + job.message;
+          } else if (job.status === 'done') {
+            clearInterval(pollTimer);
+            runBtn.disabled = false;
+            statusBox.className = 'status-box show status-ok';
+            if (job.result.dual_mode) {
+              if (job.result.tiktok_posted && job.result.tiktok_posted_2) {
+                statusBox.textContent = '🎉 Hoàn tất! Đã tạo 2 video khác nhau & đăng song song lên CẢ 2 KÊNH TIKTOK thành công!';
+              } else if (job.result.upload_warnings) {
+                statusBox.textContent = '✅ Đã lưu 2 video! Cảnh báo đăng: ' + job.result.upload_warnings;
+              } else {
+                statusBox.textContent = '✅ Hoàn tất! Đã tạo & lưu 2 video khác nhau + 2 bộ content cho Kênh 1 và Kênh 2.';
+              }
+            } else {
+              statusBox.textContent = job.result.tiktok_posted
+                ? '🎉 Hoàn tất! Video đã lưu vào máy & tự động đăng lên kênh TikTok thành công!'
+                : '✅ Hoàn tất! Video đã tự động lưu vào máy.';
+            }
+
+            const videoPlayer = document.getElementById('videoPlayer');
+            videoPlayer.src = '/api/video/' + jobId + '?slot=1&t=' + Date.now();
+            lastOutputPath = job.result.output_path || '';
+            document.getElementById('savedPath').textContent = '📁 Đã lưu Kênh 1 tại: ' + lastOutputPath;
+            document.getElementById('uploadStatusBox').className = 'status-box';
+
+            const captionBox = document.getElementById('captionBox');
+            const postCaptionEl = document.getElementById('postCaption');
+            if (job.result.post_caption) {
+              postCaptionEl.value = job.result.post_caption;
+              captionBox.style.display = 'block';
+            } else {
+              captionBox.style.display = 'none';
+            }
+
+            const adPostBox = document.getElementById('adPostBox');
+            const adPostEl = document.getElementById('adPost');
+            if (job.result.ad_post) {
+              adPostEl.value = job.result.ad_post;
+              adPostBox.style.display = 'block';
+            } else {
+              adPostBox.style.display = 'none';
+            }
+
+            const subList = document.getElementById('subList');
+            subList.innerHTML = (job.result.subtitles || [])
+              .map(s => `<div><strong>[${s.start.toFixed(1)}s - ${s.end.toFixed(1)}s]</strong> ${s.text}</div>`)
+              .join('');
+
+            // Handle Dual Mode Variant 2 display
+            const v2 = job.result.variant2;
+            const v2Wrap = document.getElementById('variant2Wrap');
+            const dualBar = document.getElementById('dualUploadBar');
+            if (v2) {
+              lastOutputPath2 = v2.output_path || '';
+              document.getElementById('videoPlayer2').src = '/api/video/' + jobId + '?slot=2&t=' + Date.now();
+              document.getElementById('savedPath2').textContent = '📁 Đã lưu Kênh 2 tại: ' + lastOutputPath2;
+              document.getElementById('postCaption2').value = v2.post_caption || '';
+              document.getElementById('adPost2').value = v2.ad_post || '';
+              document.getElementById('subList2').innerHTML = (v2.subtitles || [])
+                .map(s => `<div><strong>[${s.start.toFixed(1)}s - ${s.end.toFixed(1)}s]</strong> ${s.text}</div>`)
+                .join('');
+              v2Wrap.style.display = 'block';
+              dualBar.style.display = 'block';
+            } else {
+              lastOutputPath2 = '';
+              v2Wrap.style.display = 'none';
+              dualBar.style.display = 'none';
+            }
+            previewWrap.classList.add('show');
+          } else if (job.status === 'error') {
+            clearInterval(pollTimer);
+            runBtn.disabled = false;
+            statusBox.className = 'status-box show status-err';
+            statusBox.textContent = '❌ ' + (job.error || job.message);
+          }
+        } catch (e) {
+          clearInterval(pollTimer);
+          runBtn.disabled = false;
+        }
+      }, 1200);
+    }
+
+    async function loginTikTok(slot) {
+      const btn = document.getElementById('tkLoginBtn' + slot);
+      const box = document.getElementById('tkLoginStatus');
+      btn.disabled = true;
+      box.className = 'status-box show';
+      box.textContent = `⏳ Đang mở Google Chrome để đăng nhập Kênh ${slot}...`;
+      try {
+        const res = await fetch('/api/tiktok/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ account_slot: slot })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Lỗi mở Chrome');
+        box.className = 'status-box show';
+        box.textContent = '📲 ' + data.message;
+      } catch (err) {
+        box.className = 'status-box show status-err';
+        box.textContent = '❌ ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function confirmTikTokLogin(slot) {
+      const btn = document.getElementById('tkConfirmBtn' + slot);
+      const box = document.getElementById('tkLoginStatus');
+      const badge = document.getElementById('tkBadge' + slot);
+      btn.disabled = true;
+      box.className = 'status-box show';
+      box.textContent = `⏳ Đang đóng Chrome an toàn & kiểm tra phiên Kênh ${slot}...`;
+      try {
+        const res = await fetch('/api/tiktok/confirm-login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ account_slot: slot })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Lỗi kiểm tra phiên');
+        if (data.logged_in) {
+          box.className = 'status-box show status-ok';
+          box.textContent = data.message;
+          badge.style.color = '#86efac';
+          badge.textContent = `✅ Kênh ${slot} đã xác thực sẵn sàng!`;
+        } else {
+          box.className = 'status-box show status-err';
+          box.textContent = data.message;
+          badge.style.color = '#fcd34d';
+          badge.textContent = `⚠️ Chưa kết nối Kênh ${slot}`;
+        }
+      } catch (err) {
+        box.className = 'status-box show status-err';
+        box.textContent = '❌ ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function _setUploadBtnsDisabled(disabled) {
+      ['btnUpShort', 'btnUpAd', 'btnUpShort2', 'btnUpAd2', 'btnUpDualShort', 'btnUpDualAd'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.disabled = disabled;
+      });
+    }
+
+    function _pollUploadJob(jobId) {
+      const box = document.getElementById('uploadStatusBox');
+      const timer = setInterval(async () => {
+        const sres = await fetch('/api/status/' + jobId);
+        const st = await sres.json();
+        if (!sres.ok) {
+          clearInterval(timer);
+          _setUploadBtnsDisabled(false);
+          box.className = 'status-box show status-err';
+          box.textContent = '❌ ' + (st.error || 'Tiến trình đã bị gián đoạn.');
+          return;
+        }
+        if (st.status === 'running') {
+          box.textContent = '⏳ ' + st.message;
+        } else {
+          clearInterval(timer);
+          _setUploadBtnsDisabled(false);
+          if (st.status === 'done') {
+            box.className = 'status-box show status-ok';
+            box.textContent = st.message;
+          } else {
+            box.className = 'status-box show status-err';
+            box.textContent = '❌ ' + (st.error || st.message);
+          }
+        }
+      }, 1200);
+    }
+
+    async function autoUploadTikTok(slot, sourceId) {
+      const vpath = slot === 2 ? lastOutputPath2 : lastOutputPath;
+      if (!vpath) return;
+      const el = document.getElementById(sourceId);
+      const caption = (el && el.value) ? el.value : '';
+      const autoPost = document.getElementById('autoClickPost').checked;
+      const box = document.getElementById('uploadStatusBox');
+
+      _setUploadBtnsDisabled(true);
+      box.className = 'status-box show';
+      box.textContent = `⏳ [Kênh ${slot}] Đang mở TikTok Studio để tự động tải video & điền nội dung...`;
+
+      try {
+        const res = await fetch('/api/tiktok/upload', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            account_slot: slot,
+            video_path: vpath,
+            caption: caption,
+            auto_post: autoPost
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Lỗi đăng TikTok');
+        _pollUploadJob(data.job_id);
+      } catch (err) {
+        box.className = 'status-box show status-err';
+        box.textContent = '❌ ' + err.message;
+        _setUploadBtnsDisabled(false);
+      }
+    }
+
+    async function autoUploadDual(mode) {
+      if (!lastOutputPath || !lastOutputPath2) return;
+      const cap1 = document.getElementById(mode === 'ad' ? 'adPost' : 'postCaption').value || '';
+      const cap2 = document.getElementById(mode === 'ad' ? 'adPost2' : 'postCaption2').value || '';
+      const autoPost = document.getElementById('autoClickPost').checked;
+      const box = document.getElementById('uploadStatusBox');
+
+      _setUploadBtnsDisabled(true);
+      box.className = 'status-box show';
+      box.textContent = '🚀 Đang mở song song 2 cửa sổ TikTok Studio cho Kênh 1 & Kênh 2...';
+
+      try {
+        const res = await fetch('/api/tiktok/upload-dual', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            video1_path: lastOutputPath,
+            caption1: cap1,
+            video2_path: lastOutputPath2,
+            caption2: cap2,
+            auto_post: autoPost
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Lỗi đăng song song');
+        _pollUploadJob(data.job_id);
+      } catch (err) {
+        box.className = 'status-box show status-err';
+        box.textContent = '❌ ' + err.message;
+        _setUploadBtnsDisabled(false);
+      }
+    }
+
+    // ===== CẬP NHẬT PHẦN MỀM (tự kiểm tra khi mở tool, bấm nút để cài bản mới) =====
+    let updateInfo = null;
+
+    function showUpdateBox(kind, text) {
+      const box = document.getElementById('updateStatusBox');
+      box.className = 'status-box show' + (kind ? ' status-' + kind : '');
+      box.textContent = text;
+    }
+
+    function markUpdateAvailable(info) {
+      const btn = document.getElementById('updateBtn');
+      btn.textContent = `🆕 Cập nhật lên v${info.remote_version}`;
+      btn.style.background = '#16a34a';
+      btn.style.borderColor = '#22c55e';
+      btn.style.color = '#fff';
+      showUpdateBox('ok', `🆕 Đã có bản mới v${info.remote_version} (máy đang dùng v${info.local_version}).`
+        + (info.notes ? ` Có gì mới: ${info.notes}` : '')
+        + ' — Bấm nút xanh "Cập nhật" góc trên để cài (giữ nguyên API Key và tài khoản TikTok).');
+    }
+
+    async function fetchUpdateInfo() {
+      const res = await fetch('/api/update/check');
+      const info = await res.json();
+      if (!res.ok) throw new Error(info.error || 'Lỗi kiểm tra cập nhật');
+      return info;
+    }
+
+    async function autoCheckUpdate() {
+      try {
+        const info = await fetchUpdateInfo();
+        if (info.configured && info.has_update) {
+          updateInfo = info;
+          markUpdateAvailable(info);
+        }
+      } catch (e) { /* mất mạng thì bỏ qua, không làm phiền */ }
+    }
+
+    async function waitForRestart(targetVersion) {
+      const start = Date.now();
+      await new Promise(r => setTimeout(r, 2500));
+      while (Date.now() - start < 90000) {
+        try {
+          const r = await fetch('/api/version', { cache: 'no-store' });
+          if (r.ok) {
+            const v = await r.json();
+            if (!targetVersion || v.version === targetVersion) { location.reload(); return; }
+          }
+        } catch (e) { /* tool đang khởi động lại */ }
+        await new Promise(r => setTimeout(r, 1500));
+      }
+      showUpdateBox('err', '⚠️ Đã cài xong bản mới nhưng tool chưa tự mở lại. Anh tắt cửa sổ đen rồi mở lại tool nhé.');
+    }
+
+    async function checkAndUpdate() {
+      const btn = document.getElementById('updateBtn');
+      btn.disabled = true;
+      try {
+        showUpdateBox('', '⏳ Đang kiểm tra bản mới nhất trên GitHub...');
+        const info = await fetchUpdateInfo();
+        if (!info.configured) {
+          showUpdateBox('err', '⚠️ ' + info.message);
+          btn.disabled = false;
+          return;
+        }
+        if (!info.has_update) {
+          showUpdateBox('ok', `✅ Anh đang dùng bản mới nhất rồi (v${info.local_version}).`);
+          btn.disabled = false;
+          return;
+        }
+        updateInfo = info;
+        markUpdateAvailable(info);
+        const ok = confirm(`Cập nhật tool từ v${info.local_version} lên v${info.remote_version}?\n\n`
+          + (info.notes ? `Có gì mới: ${info.notes}\n\n` : '')
+          + 'API Key, tài khoản TikTok và video đã làm vẫn giữ nguyên. Tool sẽ tự khởi động lại.');
+        if (!ok) { btn.disabled = false; return; }
+
+        showUpdateBox('', `⬇️ Đang tải và cài bản v${info.remote_version}... (đừng tắt cửa sổ đen)`);
+        const upRes = await fetch('/api/update/apply', { method: 'POST' });
+        const upData = await upRes.json();
+        if (!upRes.ok) throw new Error(upData.error || 'Cập nhật thất bại');
+        if (upData.already_latest) {
+          showUpdateBox('ok', `✅ Anh đang dùng bản mới nhất rồi (v${upData.to_version}).`);
+          btn.disabled = false;
+          return;
+        }
+        let msg = `🎉 Đã cập nhật lên v${upData.to_version} (${upData.updated_count} file). Tool đang tự khởi động lại, chờ vài giây...`;
+        if (upData.pip_installed && !upData.pip_ok) {
+          msg += ' ⚠️ Cài thư viện mới chưa xong — nếu tool báo lỗi, anh tắt cửa sổ đen rồi mở lại tool để tự cài lại.';
+        }
+        showUpdateBox('ok', msg);
+        waitForRestart(upData.to_version);
+      } catch (err) {
+        showUpdateBox('err', '❌ ' + err.message);
+        btn.disabled = false;
+      }
+    }
+
+    window.addEventListener('load', () => setTimeout(autoCheckUpdate, 800));
+
+    async function copyText(textareaId, btnId, defaultLabel) {
+      const el = document.getElementById(textareaId);
+      const btn = document.getElementById(btnId);
+      try {
+        await navigator.clipboard.writeText(el.value);
+      } catch (e) {
+        el.select();
+        document.execCommand('copy');
+      }
+      btn.textContent = '✅ Đã Copy!';
+      setTimeout(() => { btn.textContent = defaultLabel; }, 1800);
+    }
+
+    async function openFolder() {
+      const outputDir = document.getElementById('outputDir').value.trim();
+      await fetch('/api/open-folder', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ output_dir: outputDir })
+      });
+    }
+  </script>
+</body>
+</html>
